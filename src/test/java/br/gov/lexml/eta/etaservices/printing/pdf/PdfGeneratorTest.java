@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import br.gov.lexml.eta.etaservices.emenda.Emenda;
 import br.gov.lexml.eta.etaservices.emenda.ModoEdicaoEmenda;
@@ -52,7 +54,7 @@ public class PdfGeneratorTest {
     }
     
     @Test
-    void testGeneratePdfWithEmenda() throws Exception {
+    void testGeneratePdfWithEmenda(@TempDir Path diretorio) throws Exception {
 
         EmendaPojo emenda = new EmendaPojo();
         
@@ -151,7 +153,7 @@ public class PdfGeneratorTest {
         pdfGeneratorBean.generate(emenda, outputStream);
 
         byte[] pdfBytes = outputStream.toByteArray();
-        File pdfFile = new File("emenda.pdf");
+        File pdfFile = diretorio.resolve("emenda.pdf").toFile();
         try (FileOutputStream fileOutputStream = new FileOutputStream(pdfFile)) {
             fileOutputStream.write(pdfBytes);
         }
