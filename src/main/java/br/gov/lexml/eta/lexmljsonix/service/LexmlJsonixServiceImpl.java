@@ -119,6 +119,13 @@ public class LexmlJsonixServiceImpl implements LexmlJsonixService {
 	            "$1:projeto.lei.complementar;plp:"
 	        );
 	    }	    
+	    // Textos de PLS (ex.: substitutivos) podem vir do SDLEG com URN de PL
+	    if (xmlString != null && "pls".equalsIgnoreCase(sigla)) {
+	        xmlString = xmlString.replaceAll(
+	            "(<Identificacao\\s+URN=\"urn:lex:br:senado\\.federal):projeto\\.lei;pl:",
+	            "$1:projeto.lei;pls:"
+	        );
+	    }
         return xmlString;
     }
 
